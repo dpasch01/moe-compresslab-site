@@ -30,8 +30,8 @@ THE SOFTWARE.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/index-CUEA4LKi.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Dvil-z4C.css">
+  <script type="module" crossorigin src="./assets/index-COszheEw.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CwpCK93x.css">
 </head>
 <body>
 <div id="view"></div>
@@ -40,6 +40,7 @@ THE SOFTWARE.
   <div class="actions">
     <select id="preset" aria-label="Start from a preset"></select>
     <button type="button" id="undo" title="Undo (Ctrl+Z)">Undo</button>
+    <button type="button" data-act="share">Copy link</button>
     <button type="button" class="primary" data-act="build">Guided build</button>
   </div>
 </header>
@@ -53,15 +54,16 @@ THE SOFTWARE.
 <nav id="views" aria-label="Workspace">
   <button data-view="model">Exploded Model</button>
   <button data-view="build">Build</button>
-  <select id="gallery" aria-label="View gallery"><option value="" disabled>View gallery…</option>
-    <option value="learn">Follow a Token</option>
-    <option value="compare">Speed vs. Quality Race</option><option value="river">Token River</option>
-    <option value="exploded">Layer Drawers</option><option value="tower">Expert Tower</option>
-    <option value="solar">Memory Solar System</option></select>
 </nav>
 <aside id="panel" aria-live="polite"></aside>
+<dialog id="share-dialog" aria-labelledby="share-title">
+  <h2 id="share-title">Share this build</h2>
+  <p role="status" id="share-note"></p>
+  <input readonly aria-label="Build URL" id="share-url">
+  <p id="share-local" hidden>Local preview: this URL works only on this computer.</p>
+  <form method="dialog"><button type="button" data-act="share">Copy again</button> <button class="primary">Done</button></form>
+</dialog>
 <footer id="hud"></footer>
-<div id="tip" hidden></div>
-<p id="legend"><i class="g"></i>on GPU <i class="r"></i>in RAM <i class="s"></i>on SSD <span>· sizes and quality are estimates</span></p>
+<div id="tip" hidden></div>
 </body>
 </html>
